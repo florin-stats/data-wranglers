@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Curriculum Vitae — Mihai-Florin Alexandrescu, Senior Data Scientist, R&D & ML Engineering.">
+  <title>CV — MIHAI-FLORIN ALEXANDRESCU | DATA WRANGLERS S.R.L.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.9);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --accent-blue: #2563eb;
+      --tag-bg: #eff6ff;
+      --tag-border: #bfdbfe;
+      --btn-primary-bg: #0f172a;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #1e293b;
+      --btn-secondary-hover: #f1f5f9;
+      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+      --math-box-bg: #f1f5f9;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --bg-subtle: #0f1623;
+      --surface: #131c2e;
+      --topbar-bg: rgba(9, 13, 22, 0.88);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-light: #64748b;
+      --border: #1e293b;
+      --border-hover: #334155;
+      --accent-blue: #34d399;
+      --tag-bg: rgba(52, 211, 153, 0.1);
+      --tag-border: rgba(52, 211, 153, 0.28);
+      --btn-primary-bg: #f1f5f9;
+      --btn-primary-text: #090d16;
+      --btn-primary-hover: #e2e8f0;
+      --btn-secondary-hover: #1e293b;
+      --card-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.45);
+      --math-box-bg: rgba(52, 211, 153, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent-blue);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a.is-active {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: var(--tag-bg);
+      color: var(--accent-blue);
+      border: 1px solid var(--tag-border);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-hover);
+      background: var(--btn-secondary-hover);
+    }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
+    }
+
+    /* CV Header Banner */
+    .cv-header {
+      padding: 64px 24px 56px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      margin-bottom: 16px;
+    }
+
+    .cv-header h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .cv-summary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .cv-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cv-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cv-pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Standard Sections */
+    .section {
+      padding: 80px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-index {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-head h2 em {
+      font-style: normal;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .project-formula {
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      background: var(--math-box-bg);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chips span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    /* Tools block */
+    .tools-subsection {
+      border-top: 1px solid var(--border);
+      padding-top: 36px;
+    }
+
+    .tools-subsection-head {
+      margin-bottom: 24px;
+    }
+
+    .tools-subsection-head h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 32px;
+    }
+
+    .skills-grid h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .skills-grid p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .job-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-light);
+      padding-top: 4px;
+    }
+
+    .job h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .company {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .company span {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .job ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    .job li {
+      margin-bottom: 7px;
+    }
+
+    .job-stack {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    /* Academic Background */
+    .education-list {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .education-list div {
+      padding: 20px 24px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .education-list span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .education-list strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .education-list p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .certs h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .certs p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 32px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 960px) {
+      nav {
+        display: none;
+      }
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .topbar {
+        padding: 14px 20px;
+      }
+      .job {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Mihai-Florin ALEXANDRESCU<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#intro">Intro</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="is-active" href="cv.html">CV</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
+      <a class="nav-cta" href="index.html#contact">Get in touch ✉️</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cv-header">
+      <div class="wrap">
+        <div class="eyebrow">CURRICULUM VITAE · DATA WRANGLERS S.R.L.</div>
+        <h1>Mihai-Florin Alexandrescu</h1>
+        <p class="cv-summary">Senior Data Scientist &amp; Engineer working across applied mathematics, machine learning R&amp;D, and production data pipelines. Brussels / Bucharest · English (C2), Romanian (Native), French (Basic).</p>
+        <div class="cv-jump-links">
+          <a class="cv-pill" href="#work-and-tools">01 · Work &amp; Tools</a>
+          <a class="cv-pill" href="#experience">02 · Experience</a>
+          <a class="cv-pill" href="#education">03 · Academic Background</a>
+          <a class="cv-pill" href="index.html">← Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work-and-tools">
+      <div class="section-head">
+        <span class="section-index">01 / WORK &amp; TOOLS 📊</span>
+        <h2>Selected areas of work <em>and tools used.</em></h2>
+      </div>
+      <p class="section-intro">Core applied research areas, mathematical &amp; engineering domains, and the stack used to deliver them.</p>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-top"><span>01</span><span class="project-type">TIME SERIES &amp; STOCHASTICS 📈</span></div>
+          <h3>Time series, anomaly and change-point detection, stochastic processes</h3>
+          <p>General experience across time-series forecasting, stochastic process modeling, univariate telemetry anomaly detection, and structural change-point detection—including patent-pending R&amp;D and faulty-sensor detection.</p>
+          <div class="project-formula">$$\hat{\tau} = \arg\min_{k} \Big[\mathcal{C}(x_{1:k}) + \mathcal{C}(x_{(k+1):n})\Big]$$</div>
+          <div class="chips"><span>Python</span><span>R</span><span>Stochastic Processes</span><span>Change-Point</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top"><span>02</span><span class="project-type">RECOMMENDERS &amp; GRAPHS 🎯</span></div>
+          <h3>Recommender systems and general graph modeling</h3>
+          <p>Collaborative filtering and ranking models, adaptive student exercise engines, linear-algebra optimized PageRank, and multi-tenant network graph modeling.</p>
+          <div class="project-formula">$$\hat{r}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^\top \mathbf{q}_i$$</div>
+          <div class="chips"><span>Python</span><span>Neo4j</span><span>Lua / Redis</span><span>Graph Analytics</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top"><span>03</span><span class="project-type">GRAPHS &amp; NLP 🕸️</span></div>
+          <h3>Network graphs &amp; Text-to-Lucene</h3>
+          <p>Network topology exploration in Neo4j, alert correlation, and production NLP APIs translating natural-language queries into structured Lucene / ElasticSearch queries.</p>
+          <div class="project-formula">$$\mathbf{r}^{(k+1)} = d\,\mathbf{M}\,\mathbf{r}^{(k)} + \frac{1-d}{N}\mathbf{1}$$</div>
+          <div class="chips"><span>Neo4j</span><span>Cypher</span><span>NLP / Lucene</span><span>ElasticSearch</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top"><span>04</span><span class="project-type">COMPUTER VISION 👁️</span></div>
+          <h3>Computer Vision</h3>
+          <p>Applied computer-vision architectures across agricultural telemetry, medical imaging workflows, object detection, and real-time OpenCV / AR prototypes.</p>
+          <div class="project-formula">$$(\mathbf{I} * \mathbf{K})(x, y) = \sum_{u,v} I(x+u, y+v)\,K(u, v)$$</div>
+          <div class="chips"><span>OpenCV</span><span>TensorFlow</span><span>Keras</span><span>Python</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top"><span>05</span><span class="project-type">MATH &amp; OR 📐</span></div>
+          <h3>Statistics, operational research and general mathematical modeling</h3>
+          <p>Mathematical formulation, hypothesis testing, econometrics, biostatistics, and optimization / operations research for high-stakes decision-making and grid/resource allocation.</p>
+          <div class="project-formula">$$\min_{x \in \mathcal{F}} f(x) \quad \text{s.t.} \quad g_i(x) \le 0, \; h_j(x) = 0$$</div>
+          <div class="chips"><span>Optimization</span><span>Statistics</span><span>Econometrics</span><span>Python / R</span></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top"><span>06</span><span class="project-type">DATA ENG &amp; MLOPS ⚙️</span></div>
+          <h3>Data Engineering / MLOps</h3>
+          <p>End-to-end ETL and transformation pipelines, model testing and validation frameworks, automated retraining/evaluation suites, and containerized production deployments.</p>
+          <div class="project-formula">$$\mathcal{L}_{\text{prod}} = \mathcal{L}_{\text{task}}(\hat{y}, y) + \lambda\,\mathcal{D}_{\text{drift}}\big(P_{\text{train}} \,\|\, P_{\text{live}}\big)$$</div>
+          <div class="chips"><span>Airflow</span><span>DBT</span><span>Docker</span><span>CI/CD &amp; Cloud</span></div>
+        </article>
+      </div>
+
+      <div class="tools-subsection">
+        <div class="tools-subsection-head">
+          <h3>🧰 Tools &amp; technical stack</h3>
+        </div>
+        <div class="skills-grid">
+          <div><h4>🐍 Languages &amp; frameworks</h4><p>Python (TensorFlow, Keras, pandas, NumPy, spaCy, NLTK, scikit-learn, OpenCV, FastAPI, Flask, multiprocessing) · R · SQL · PySpark · Scala</p></div>
+          <div><h4>🗄️ Databases &amp; messaging</h4><p>MySQL · PostgreSQL · Oracle · DuckDB · Neo4j (Cypher) · Redis · ElasticSearch · KQL · RabbitMQ · Hadoop / Spark</p></div>
+          <div><h4>☁️ Data Engineering, MLOps &amp; cloud</h4><p>Airflow · DBT · Luigi · AWS · Azure · Azure ML · Docker · Spinnaker · GitLab CI · Bash · Unix / Linux</p></div>
+          <div><h4>📐 Scientific &amp; R&amp;D focus</h4><p>Time Series Analysis · Change-Point Detection · Stochastic Processes · Recommender Systems · Operations Research &amp; Optimization · Econometrics · NLP · Computer Vision</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="experience">
+      <div class="section-head">
+        <span class="section-index">02 / EXPERIENCE 💼</span>
+        <h2>Selected <em>experience.</em></h2>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div class="job-date">DEC 2023 — PRESENT</div>
+          <div>
+            <h3>Senior Data Scientist &amp; Engineer <span class="tag">FULL-TIME</span></h3>
+            <div class="company">Coreso <span>· Power Systems &amp; Electrical Grids · Brussels, Belgium</span></div>
+            <ul>
+              <li>Contributing to an EU-wide electrical-grid security optimization initiative across European transmission networks.</li>
+              <li>Designing and automating decision-making workflows in high-stakes grid security analysis settings.</li>
+              <li>Architecting and maintaining end-to-end Airflow and DBT data pipelines with high autonomy in complex, evolving problem spaces.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · SQL · Airflow · DBT · Optimization · Power Systems</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JAN 2024 — JAN 2025</div>
+          <div>
+            <h3>Senior Data Scientist <span class="tag">MOONLIGHTING</span></h3>
+            <div class="company">Addium <span>· AgriTech · USA (Remote)</span></div>
+            <ul>
+              <li>Built an accurate volume-estimation model for drip-drain stations capable of handling irregular and varying sensor sampling rates.</li>
+              <li>Prototyped automated faulty-sensor detection in drip-drain stations by combining lightweight statistical anomaly detection with custom ML models.</li>
+              <li>Analyzed multi-sensor time-series telemetry to optimize precision crop steering and substrate dryback strategies.</li>
+              <li>Adapted computer-vision architectures across agricultural use cases and evaluated production feasibility of senior research models against real-world data constraints.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · Time Series · Computer Vision · Anomaly Detection</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JUN 2023 — PRESENT</div>
+          <div>
+            <h3>Associate Research Scientist <span class="tag">PART-TIME</span></h3>
+            <div class="company">IMT Bucharest <span>· Medical &amp; Cancer Research · Bucharest, Romania</span></div>
+            <ul>
+              <li>Conducting applied oncology research centered on multimodal machine learning—fusing medical imaging features with structured clinical patient data.</li>
+              <li>Building reproducible data-engineering pipelines and experimental prototypes for clinical biomarker discovery.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · Multimodal ML · Computer Vision · Clinical Data</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">AUG 2022 — DEC 2023</div>
+          <div>
+            <h3>Senior Data Scientist (Tech Lead)</h3>
+            <div class="company">Riverbed <span>· Network Observability &amp; Time Series · Bucharest, Romania</span></div>
+            <ul>
+              <li>Designed and implemented scalable univariate time-series anomaly and change-point detection algorithms for network telemetry (including patent-pending R&amp;D).</li>
+              <li>Heavily optimized a production PageRank algorithm using linear algebra optimizations and explored multi-tenant network graph methods in Neo4j.</li>
+              <li>Architected an MLOps model testing and validation framework for time-series anomaly detection alongside an internal core Data Science utility library.</li>
+              <li>Translated academic research papers into working POCs while leading code reviews, technical documentation, and mentoring.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · R · KQL · AzureML · Neo4j (Cypher) · MLOps</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JAN 2021 — AUG 2022</div>
+          <div>
+            <h3>Senior Data Scientist (ML Engineering &amp; R&amp;D)</h3>
+            <div class="company">Smart-X Net Apps <span>· Live Streaming · Bucharest, Romania</span></div>
+            <ul>
+              <li>Redesigned a core ranking and sorting model with an upgraded statistical architecture, driving a <strong>&gt;10% conversion rate increase</strong> validated via live A/B testing.</li>
+              <li>Built a scalable collaborative-filtering recommendation engine from scratch using a low-latency Lua + Redis backend paired with Python.</li>
+              <li>Architected a unified model training, evaluation, and hyperparameter-tuning framework supporting graph-based and classical recommender libraries.</li>
+              <li>Launched a production cybersecurity application detecting malicious HTTP requests (XSS, SQL injection) across endpoints using ElasticSearch and Python.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · Lua · Redis · ElasticSearch · Graph Recommenders · A/B Testing</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JUL 2020 — JAN 2021</div>
+          <div>
+            <h3>Data Scientist (Team Lead)</h3>
+            <div class="company">Intuitext <span>· Educational Platform &amp; LMS · Bucharest, Romania</span></div>
+            <ul>
+              <li>Designed and deployed a production exercise-recommendation engine tailored to students’ historical failure patterns and learning gaps.</li>
+              <li>Built automated reporting dashboards and ETL orchestration pipelines using Dash, Plotly, Luigi, and Airflow.</li>
+              <li>Developed an Augmented Reality computer-vision proof-of-concept (Python, OpenCV) and led task delegation for junior data scientists.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · OpenCV · Airflow · Luigi · Dash · Plotly</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JUL 2019 — JUL 2020</div>
+          <div>
+            <h3>Data Scientist</h3>
+            <div class="company">Enghouse Networks <span>· Telecom &amp; Network Software · Bucharest, Romania</span></div>
+            <ul>
+              <li>Launched a production NLP API (Text2ElasticSearchQuery) translating natural-language user queries directly into structured Lucene queries.</li>
+              <li>Developed proof-of-concepts for LiveTV and VOD recommendation systems, radio-transmission alert correlation, and Neo4j network-topology analysis.</li>
+            </ul>
+            <div class="job-stack">Stack: Python · R · Oracle · PostgreSQL · Neo4j (Cypher) · NLP / Lucene</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JUL 2017 — JUN 2019</div>
+          <div>
+            <h3>Data Scientist</h3>
+            <div class="company">Smart-X Net Apps <span>· Live Streaming · Bucharest, Romania</span></div>
+            <ul>
+              <li>Developed mathematical models across fraud detection, churn prevention, live recommendations, statistical sorting, sales forecasting, and object detection.</li>
+              <li>Owned end-to-end data engineering and containerized production deployments using Docker, Spinnaker, and GitLab CI/CD.</li>
+            </ul>
+            <div class="job-stack">Stack: R · Python · MySQL · PostgreSQL · Neo4j · Docker · Spinnaker</div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">JAN 2016 — JUL 2017</div>
+          <div>
+            <h3>IT Consultant &amp; Trainer</h3>
+            <div class="company">Romsym Data <span>· Analytics &amp; Enterprise Software · Bucharest, Romania</span></div>
+            <ul>
+              <li>Delivered technical pre-sales consulting, statistical modeling workshops, and client dataset audits across enterprise accounts.</li>
+              <li>Trained corporate teams on IBM SPSS Statistics, IBM SPSS Modeler, EViews (econometrics), and Minitab.</li>
+            </ul>
+            <div class="job-stack">Stack: SPSS Statistics · SPSS Modeler · EViews · Minitab</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="education">
+      <div class="section-head">
+        <span class="section-index">03 / ACADEMIC BACKGROUND 🎓</span>
+        <h2>Academic <em>background.</em></h2>
+      </div>
+      <div class="education-list">
+        <div><span>2019 — 2024</span><strong>PhD Studies (Drop-out / ABD)</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Research topic: <em>“Online Detection of Change Points Using Artificial Neural Networks”</em>.</p></div>
+        <div><span>2015 — 2017</span><strong>Master’s Degree — Applied Mathematics in Finance, Insurance &amp; Biostatistics</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Dissertation thesis: <em>“Stochastic Analysis of Road Traffic”</em>.</p></div>
+        <div><span>2011 — 2014</span><strong>Bachelor’s Degree — Applied Mathematics</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Bachelor’s thesis: <em>“Elements of Curves and Surfaces with Applications in Computer Graphics”</em>.</p></div>
+      </div>
+      <div class="certs"><h3>🏅 Selected certifications</h3><p>Stanford University Machine Learning (Coursera) · Deep Learning Specialization (Neural Networks, Hyperparameter Tuning, Structuring ML Projects, CNNs, Sequence Models) · IBM Certified Specialist (SPSS Statistics, SPSS Modeler Professional, IBM Cognos TM1 Data Analysis)</p></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© <span id="year"></span> Mihai-Florin ALEXANDRESCU · DATA WRANGLERS S.R.L.</span>
+    <span><a href="index.html">PORTFOLIO HOME</a> · <a href="index.html#contact">CONTACT</a></span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggle with localStorage persistence (defaults to dark mode)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('portfolio-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
