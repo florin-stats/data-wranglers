@@ -416,7 +416,7 @@
     }
 
     .section-head {
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
 
     .section-index {
@@ -444,8 +444,74 @@
     .section-intro {
       color: var(--text-muted);
       max-width: 640px;
-      margin-top: -20px;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
+    }
+
+    /* Collapsible CV Controls & Panels */
+    .cv-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .cv-toolbar-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .collapse-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .collapse-toggle-btn .chevron {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-size: 0.75rem;
+    }
+
+    .collapse-toggle-btn[aria-expanded="false"] .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .collapsible-panel {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+      opacity: 1;
+    }
+
+    .collapsible-panel.is-collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+
+    .collapsible-inner {
+      overflow: hidden;
+      min-height: 0;
     }
 
     /* About */
@@ -869,6 +935,9 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="topbar-actions">
+      <button type="button" class="theme-toggle" id="cvAllToggle" aria-pressed="true">
+        <span>📄 Expand CV</span>
+      </button>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme">
         <span id="themeIcon">☀️</span>
         <span id="themeLabel">Light</span>
@@ -940,195 +1009,251 @@
     </section>
 
     <section class="section wrap" id="experience">
-      <div class="section-head"><span class="section-index">02 / EXPERIENCE 💼</span><h2>Selected <em>experience.</em></h2></div>
-      <div class="timeline">
-        <article class="job">
-          <div class="job-date">DEC 2023 — PRESENT</div>
-          <div>
-            <h3>Senior Data Scientist & Engineer <span class="tag">FULL-TIME</span></h3>
-            <div class="company">Coreso <span>· Power Systems & Electrical Grids · Brussels, Belgium</span></div>
-            <ul>
-              <li>Contributing to an EU-wide electrical-grid security optimization initiative across European transmission networks.</li>
-              <li>Designing and automating decision-making workflows in high-stakes grid security analysis settings.</li>
-              <li>Architecting and maintaining end-to-end Airflow and DBT data pipelines with high autonomy in complex, evolving problem spaces.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · SQL · Airflow · DBT · Optimization · Power Systems</div>
-          </div>
-        </article>
+      <div class="section-head">
+        <span class="section-index">02 / EXPERIENCE 💼</span>
+        <h2>Selected <em>experience.</em></h2>
+      </div>
+      <div class="cv-toolbar">
+        <span class="cv-toolbar-label">CV SECTION · 9 ROLES (2016 — PRESENT)</span>
+        <button type="button" class="collapse-toggle-btn" data-target="panel-experience" aria-expanded="false">
+          <span class="toggle-text">Expand</span>
+          <span class="chevron">▼</span>
+        </button>
+      </div>
+      <div class="collapsible-panel is-collapsed" id="panel-experience">
+        <div class="collapsible-inner">
+          <div class="timeline" style="padding-top: 28px;">
+            <article class="job">
+              <div class="job-date">DEC 2023 — PRESENT</div>
+              <div>
+                <h3>Senior Data Scientist & Engineer <span class="tag">FULL-TIME</span></h3>
+                <div class="company">Coreso <span>· Power Systems & Electrical Grids · Brussels, Belgium</span></div>
+                <ul>
+                  <li>Contributing to an EU-wide electrical-grid security optimization initiative across European transmission networks.</li>
+                  <li>Designing and automating decision-making workflows in high-stakes grid security analysis settings.</li>
+                  <li>Architecting and maintaining end-to-end Airflow and DBT data pipelines with high autonomy in complex, evolving problem spaces.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · SQL · Airflow · DBT · Optimization · Power Systems</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JAN 2024 — JAN 2025</div>
-          <div>
-            <h3>Senior Data Scientist <span class="tag">MOONLIGHTING</span></h3>
-            <div class="company">Addium <span>· AgriTech · USA (Remote)</span></div>
-            <ul>
-              <li>Built an accurate volume-estimation model for drip-drain stations capable of handling irregular and varying sensor sampling rates.</li>
-              <li>Prototyped automated faulty-sensor detection in drip-drain stations by combining lightweight statistical anomaly detection with custom ML models.</li>
-              <li>Analyzed multi-sensor time-series telemetry to optimize precision crop steering and substrate dryback strategies.</li>
-              <li>Adapted computer-vision architectures across agricultural use cases and evaluated production feasibility of senior research models against real-world data constraints.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · Time Series · Computer Vision · Anomaly Detection</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">JAN 2024 — JAN 2025</div>
+              <div>
+                <h3>Senior Data Scientist <span class="tag">MOONLIGHTING</span></h3>
+                <div class="company">Addium <span>· AgriTech · USA (Remote)</span></div>
+                <ul>
+                  <li>Built an accurate volume-estimation model for drip-drain stations capable of handling irregular and varying sensor sampling rates.</li>
+                  <li>Prototyped automated faulty-sensor detection in drip-drain stations by combining lightweight statistical anomaly detection with custom ML models.</li>
+                  <li>Analyzed multi-sensor time-series telemetry to optimize precision crop steering and substrate dryback strategies.</li>
+                  <li>Adapted computer-vision architectures across agricultural use cases and evaluated production feasibility of senior research models against real-world data constraints.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · Time Series · Computer Vision · Anomaly Detection</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JUN 2023 — PRESENT</div>
-          <div>
-            <h3>Associate Research Scientist <span class="tag">PART-TIME</span></h3>
-            <div class="company">IMT Bucharest <span>· Medical & Cancer Research · Bucharest, Romania</span></div>
-            <ul>
-              <li>Conducting applied oncology research centered on multimodal machine learning—fusing medical imaging features with structured clinical patient data.</li>
-              <li>Building reproducible data-engineering pipelines and experimental prototypes for clinical biomarker discovery.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · Multimodal ML · Computer Vision · Clinical Data</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">JUN 2023 — PRESENT</div>
+              <div>
+                <h3>Associate Research Scientist <span class="tag">PART-TIME</span></h3>
+                <div class="company">IMT Bucharest <span>· Medical & Cancer Research · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Conducting applied oncology research centered on multimodal machine learning—fusing medical imaging features with structured clinical patient data.</li>
+                  <li>Building reproducible data-engineering pipelines and experimental prototypes for clinical biomarker discovery.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · Multimodal ML · Computer Vision · Clinical Data</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">AUG 2022 — DEC 2023</div>
-          <div>
-            <h3>Senior Data Scientist (Tech Lead)</h3>
-            <div class="company">Riverbed <span>· Network Observability & Time Series · Bucharest, Romania</span></div>
-            <ul>
-              <li>Designed and implemented scalable univariate time-series anomaly and change-point detection algorithms for network telemetry (including patent-pending R&D).</li>
-              <li>Heavily optimized a production PageRank algorithm using linear algebra optimizations and explored multi-tenant network graph methods in Neo4j.</li>
-              <li>Architected an MLOps model testing and validation framework for time-series anomaly detection alongside an internal core Data Science utility library.</li>
-              <li>Translated academic research papers into working POCs while leading code reviews, technical documentation, and mentoring.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · R · KQL · AzureML · Neo4j (Cypher) · MLOps</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">AUG 2022 — DEC 2023</div>
+              <div>
+                <h3>Senior Data Scientist (Tech Lead)</h3>
+                <div class="company">Riverbed <span>· Network Observability & Time Series · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Designed and implemented scalable univariate time-series anomaly and change-point detection algorithms for network telemetry (including patent-pending R&D).</li>
+                  <li>Heavily optimized a production PageRank algorithm using linear algebra optimizations and explored multi-tenant network graph methods in Neo4j.</li>
+                  <li>Architected an MLOps model testing and validation framework for time-series anomaly detection alongside an internal core Data Science utility library.</li>
+                  <li>Translated academic research papers into working POCs while leading code reviews, technical documentation, and mentoring.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · R · KQL · AzureML · Neo4j (Cypher) · MLOps</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JAN 2021 — AUG 2022</div>
-          <div>
-            <h3>Senior Data Scientist (ML Engineering & R&D)</h3>
-            <div class="company">Smart-X Net Apps <span>· Live Streaming · Bucharest, Romania</span></div>
-            <ul>
-              <li>Redesigned a core ranking and sorting model with an upgraded statistical architecture, driving a <strong>&gt;10% conversion rate increase</strong> validated via live A/B testing.</li>
-              <li>Built a scalable collaborative-filtering recommendation engine from scratch using a low-latency Lua + Redis backend paired with Python.</li>
-              <li>Architected a unified model training, evaluation, and hyperparameter-tuning framework supporting graph-based and classical recommender libraries.</li>
-              <li>Launched a production cybersecurity application detecting malicious HTTP requests (XSS, SQL injection) across endpoints using ElasticSearch and Python.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · Lua · Redis · ElasticSearch · Graph Recommenders · A/B Testing</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">JAN 2021 — AUG 2022</div>
+              <div>
+                <h3>Senior Data Scientist (ML Engineering & R&D)</h3>
+                <div class="company">Smart-X Net Apps <span>· Live Streaming · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Redesigned a core ranking and sorting model with an upgraded statistical architecture, driving a <strong>&gt;10% conversion rate increase</strong> validated via live A/B testing.</li>
+                  <li>Built a scalable collaborative-filtering recommendation engine from scratch using a low-latency Lua + Redis backend paired with Python.</li>
+                  <li>Architected a unified model training, evaluation, and hyperparameter-tuning framework supporting graph-based and classical recommender libraries.</li>
+                  <li>Launched a production cybersecurity application detecting malicious HTTP requests (XSS, SQL injection) across endpoints using ElasticSearch and Python.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · Lua · Redis · ElasticSearch · Graph Recommenders · A/B Testing</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JUL 2020 — JAN 2021</div>
-          <div>
-            <h3>Data Scientist (Team Lead)</h3>
-            <div class="company">Intuitext <span>· Educational Platform & LMS · Bucharest, Romania</span></div>
-            <ul>
-              <li>Designed and deployed a production exercise-recommendation engine tailored to students’ historical failure patterns and learning gaps.</li>
-              <li>Built automated reporting dashboards and ETL orchestration pipelines using Dash, Plotly, Luigi, and Airflow.</li>
-              <li>Developed an Augmented Reality computer-vision proof-of-concept (Python, OpenCV) and led task delegation for junior data scientists.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · OpenCV · Airflow · Luigi · Dash · Plotly</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">JUL 2020 — JAN 2021</div>
+              <div>
+                <h3>Data Scientist (Team Lead)</h3>
+                <div class="company">Intuitext <span>· Educational Platform & LMS · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Designed and deployed a production exercise-recommendation engine tailored to students’ historical failure patterns and learning gaps.</li>
+                  <li>Built automated reporting dashboards and ETL orchestration pipelines using Dash, Plotly, Luigi, and Airflow.</li>
+                  <li>Developed an Augmented Reality computer-vision proof-of-concept (Python, OpenCV) and led task delegation for junior data scientists.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · OpenCV · Airflow · Luigi · Dash · Plotly</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JUL 2019 — JUL 2020</div>
-          <div>
-            <h3>Data Scientist</h3>
-            <div class="company">Enghouse Networks <span>· Telecom & Network Software · Bucharest, Romania</span></div>
-            <ul>
-              <li>Launched a production NLP API (Text2ElasticSearchQuery) translating natural-language user queries directly into structured Lucene queries.</li>
-              <li>Developed proof-of-concepts for LiveTV and VOD recommendation systems, radio-transmission alert correlation, and Neo4j network-topology analysis.</li>
-            </ul>
-            <div class="job-stack">Stack: Python · R · Oracle · PostgreSQL · Neo4j (Cypher) · NLP / Lucene</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">JUL 2019 — JUL 2020</div>
+              <div>
+                <h3>Data Scientist</h3>
+                <div class="company">Enghouse Networks <span>· Telecom & Network Software · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Launched a production NLP API (Text2ElasticSearchQuery) translating natural-language user queries directly into structured Lucene queries.</li>
+                  <li>Developed proof-of-concepts for LiveTV and VOD recommendation systems, radio-transmission alert correlation, and Neo4j network-topology analysis.</li>
+                </ul>
+                <div class="job-stack">Stack: Python · R · Oracle · PostgreSQL · Neo4j (Cypher) · NLP / Lucene</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JUL 2017 — JUN 2019</div>
-          <div>
-            <h3>Data Scientist</h3>
-            <div class="company">Smart-X Net Apps <span>· Live Streaming · Bucharest, Romania</span></div>
-            <ul>
-              <li>Developed mathematical models across fraud detection, churn prevention, live recommendations, statistical sorting, sales forecasting, and object detection.</li>
-              <li>Owned end-to-end data engineering and containerized production deployments using Docker, Spinnaker, and GitLab CI/CD.</li>
-            </ul>
-            <div class="job-stack">Stack: R · Python · MySQL · PostgreSQL · Neo4j · Docker · Spinnaker</div>
-          </div>
-        </article>
+            <article class="job">
+              <div class="job-date">JUL 2017 — JUN 2019</div>
+              <div>
+                <h3>Data Scientist</h3>
+                <div class="company">Smart-X Net Apps <span>· Live Streaming · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Developed mathematical models across fraud detection, churn prevention, live recommendations, statistical sorting, sales forecasting, and object detection.</li>
+                  <li>Owned end-to-end data engineering and containerized production deployments using Docker, Spinnaker, and GitLab CI/CD.</li>
+                </ul>
+                <div class="job-stack">Stack: R · Python · MySQL · PostgreSQL · Neo4j · Docker · Spinnaker</div>
+              </div>
+            </article>
 
-        <article class="job">
-          <div class="job-date">JAN 2016 — JUL 2017</div>
-          <div>
-            <h3>IT Consultant & Trainer</h3>
-            <div class="company">Romsym Data <span>· Analytics & Enterprise Software · Bucharest, Romania</span></div>
-            <ul>
-              <li>Delivered technical pre-sales consulting, statistical modeling workshops, and client dataset audits across enterprise accounts.</li>
-              <li>Trained corporate teams on IBM SPSS Statistics, IBM SPSS Modeler, EViews (econometrics), and Minitab.</li>
-            </ul>
-            <div class="job-stack">Stack: SPSS Statistics · SPSS Modeler · EViews · Minitab</div>
+            <article class="job">
+              <div class="job-date">JAN 2016 — JUL 2017</div>
+              <div>
+                <h3>IT Consultant & Trainer</h3>
+                <div class="company">Romsym Data <span>· Analytics & Enterprise Software · Bucharest, Romania</span></div>
+                <ul>
+                  <li>Delivered technical pre-sales consulting, statistical modeling workshops, and client dataset audits across enterprise accounts.</li>
+                  <li>Trained corporate teams on IBM SPSS Statistics, IBM SPSS Modeler, EViews (econometrics), and Minitab.</li>
+                </ul>
+                <div class="job-stack">Stack: SPSS Statistics · SPSS Modeler · EViews · Minitab</div>
+              </div>
+            </article>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
     <section class="section wrap" id="projects">
-      <div class="section-head"><span class="section-index">03 / PROJECTS 📊</span><h2>Selected areas of <em>work.</em></h2></div>
-      <p class="section-intro">A few themes from my applied research and engineering work.</p>
-      <div class="project-grid">
-        <article class="project-card">
-          <div class="project-top"><span>01</span><span class="project-type">TIME SERIES 📈</span></div>
-          <h3>Anomaly & change-point detection</h3>
-          <p>Scalable univariate and telemetry methods for identifying structural shifts and faulty sensors—including patent-pending R&D and MLOps validation suites.</p>
-          <div class="project-formula">$$\hat{\tau} = \arg\min_{k} \Big[\mathcal{C}(x_{1:k}) + \mathcal{C}(x_{(k+1):n})\Big]$$</div>
-          <div class="chips"><span>Python</span><span>Statistics</span><span>MLOps</span></div>
-          <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
-        </article>
+      <div class="section-head">
+        <span class="section-index">03 / PROJECTS 📊</span>
+        <h2>Selected areas of <em>work.</em></h2>
+      </div>
+      <div class="cv-toolbar">
+        <span class="cv-toolbar-label">CV SECTION · 4 RESEARCH & ENGINEERING PILLARS</span>
+        <button type="button" class="collapse-toggle-btn" data-target="panel-projects" aria-expanded="false">
+          <span class="toggle-text">Expand</span>
+          <span class="chevron">▼</span>
+        </button>
+      </div>
+      <div class="collapsible-panel is-collapsed" id="panel-projects">
+        <div class="collapsible-inner" style="padding-top: 28px;">
+          <p class="section-intro">A few themes from my applied research and engineering work.</p>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-top"><span>01</span><span class="project-type">TIME SERIES 📈</span></div>
+              <h3>Anomaly & change-point detection</h3>
+              <p>Scalable univariate and telemetry methods for identifying structural shifts and faulty sensors—including patent-pending R&D and MLOps validation suites.</p>
+              <div class="project-formula">$$\hat{\tau} = \arg\min_{k} \Big[\mathcal{C}(x_{1:k}) + \mathcal{C}(x_{(k+1):n})\Big]$$</div>
+              <div class="chips"><span>Python</span><span>Statistics</span><span>MLOps</span></div>
+              <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
+            </article>
 
-        <article class="project-card">
-          <div class="project-top"><span>02</span><span class="project-type">RECOMMENDATION 🎯</span></div>
-          <h3>High-throughput recommenders</h3>
-          <p>Low-latency collaborative filtering (Lua/Redis/Python), statistical ranking models (+10% conversion lift), and adaptive student exercise engines.</p>
-          <div class="project-formula">$$\hat{r}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^\top \mathbf{q}_i$$</div>
-          <div class="chips"><span>Python</span><span>Lua / Redis</span><span>Graph methods</span></div>
-          <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
-        </article>
+            <article class="project-card">
+              <div class="project-top"><span>02</span><span class="project-type">RECOMMENDATION 🎯</span></div>
+              <h3>High-throughput recommenders</h3>
+              <p>Low-latency collaborative filtering (Lua/Redis/Python), statistical ranking models (+10% conversion lift), and adaptive student exercise engines.</p>
+              <div class="project-formula">$$\hat{r}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^\top \mathbf{q}_i$$</div>
+              <div class="chips"><span>Python</span><span>Lua / Redis</span><span>Graph methods</span></div>
+              <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
+            </article>
 
-        <article class="project-card">
-          <div class="project-top"><span>03</span><span class="project-type">GRAPH & NLP 🕸️</span></div>
-          <h3>Network graphs & Text-to-Lucene</h3>
-          <p>Linear-algebra optimized production PageRank, multi-tenant network topology exploration in Neo4j, and NLP APIs converting plain text into Lucene queries.</p>
-          <div class="project-formula">$$\mathbf{r}^{(k+1)} = d\,\mathbf{M}\,\mathbf{r}^{(k)} + \frac{1-d}{N}\mathbf{1}$$</div>
-          <div class="chips"><span>Neo4j</span><span>Cypher</span><span>NLP / Lucene</span></div>
-          <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
-        </article>
+            <article class="project-card">
+              <div class="project-top"><span>03</span><span class="project-type">GRAPH & NLP 🕸️</span></div>
+              <h3>Network graphs & Text-to-Lucene</h3>
+              <p>Linear-algebra optimized production PageRank, multi-tenant network topology exploration in Neo4j, and NLP APIs converting plain text into Lucene queries.</p>
+              <div class="project-formula">$$\mathbf{r}^{(k+1)} = d\,\mathbf{M}\,\mathbf{r}^{(k)} + \frac{1-d}{N}\mathbf{1}$$</div>
+              <div class="chips"><span>Neo4j</span><span>Cypher</span><span>NLP / Lucene</span></div>
+              <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
+            </article>
 
-        <article class="project-card">
-          <div class="project-top"><span>04</span><span class="project-type">COMPUTER VISION 👁️</span></div>
-          <h3>Applied vision & multimodal ML</h3>
-          <p>Multimodal oncology research combining clinical and imaging features, agritech drip-drain estimation, and real-time OpenCV/AR prototypes.</p>
-          <div class="project-formula">$$\mathbf{z}_{\text{mm}} = \sigma\big(\mathbf{W}_v \mathbf{h}_{\text{img}} + \mathbf{W}_c \mathbf{h}_{\text{clin}} + \mathbf{b}\big)$$</div>
-          <div class="chips"><span>OpenCV</span><span>TensorFlow</span><span>Multimodal</span></div>
-          <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
-        </article>
+            <article class="project-card">
+              <div class="project-top"><span>04</span><span class="project-type">COMPUTER VISION 👁️</span></div>
+              <h3>Applied vision & multimodal ML</h3>
+              <p>Multimodal oncology research combining clinical and imaging features, agritech drip-drain estimation, and real-time OpenCV/AR prototypes.</p>
+              <div class="project-formula">$$\mathbf{z}_{\text{mm}} = \sigma\big(\mathbf{W}_v \mathbf{h}_{\text{img}} + \mathbf{W}_c \mathbf{h}_{\text{clin}} + \mathbf{b}\big)$$</div>
+              <div class="chips"><span>OpenCV</span><span>TensorFlow</span><span>Multimodal</span></div>
+              <a class="text-link" href="#contact">Discuss this work <b>↗</b></a>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section wrap" id="skills">
-      <div class="section-head"><span class="section-index">04 / TOOLKIT 🧰</span><h2>Tools & <em>skills.</em></h2></div>
-      <div class="skills-grid">
-        <div><h3>🐍 Languages & frameworks</h3><p>Python (TensorFlow, Keras, pandas, NumPy, spaCy, NLTK, scikit-learn, OpenCV, FastAPI, Flask, multiprocessing) · R · SQL · PySpark · Scala</p></div>
-        <div><h3>🗄️ Databases & messaging</h3><p>MySQL · PostgreSQL · Oracle · DuckDB · Neo4j (Cypher) · Redis · ElasticSearch · KQL · RabbitMQ · Hadoop / Spark</p></div>
-        <div><h3>☁️ Orchestration & cloud</h3><p>Airflow · DBT · Luigi · AWS · Azure · Azure ML · Docker · Spinnaker · GitLab CI · Bash · Unix / Linux</p></div>
-        <div><h3>📐 Scientific & R&D focus</h3><p>Time Series Analysis · Change-Point Detection · Recommender Systems · Operations Research & Optimization · Econometrics · Stochastic Processes · NLP · Computer Vision</p></div>
+      <div class="section-head">
+        <span class="section-index">04 / TOOLKIT 🧰</span>
+        <h2>Tools & <em>skills.</em></h2>
+      </div>
+      <div class="cv-toolbar">
+        <span class="cv-toolbar-label">CV SECTION · TECHNICAL STACK & DOMAINS</span>
+        <button type="button" class="collapse-toggle-btn" data-target="panel-skills" aria-expanded="false">
+          <span class="toggle-text">Expand</span>
+          <span class="chevron">▼</span>
+        </button>
+      </div>
+      <div class="collapsible-panel is-collapsed" id="panel-skills">
+        <div class="collapsible-inner" style="padding-top: 28px;">
+          <div class="skills-grid">
+            <div><h3>🐍 Languages & frameworks</h3><p>Python (TensorFlow, Keras, pandas, NumPy, spaCy, NLTK, scikit-learn, OpenCV, FastAPI, Flask, multiprocessing) · R · SQL · PySpark · Scala</p></div>
+            <div><h3>🗄️ Databases & messaging</h3><p>MySQL · PostgreSQL · Oracle · DuckDB · Neo4j (Cypher) · Redis · ElasticSearch · KQL · RabbitMQ · Hadoop / Spark</p></div>
+            <div><h3>☁️ Orchestration & cloud</h3><p>Airflow · DBT · Luigi · AWS · Azure · Azure ML · Docker · Spinnaker · GitLab CI · Bash · Unix / Linux</p></div>
+            <div><h3>📐 Scientific & R&D focus</h3><p>Time Series Analysis · Change-Point Detection · Recommender Systems · Operations Research & Optimization · Econometrics · Stochastic Processes · NLP · Computer Vision</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section wrap" id="education">
-      <div class="section-head"><span class="section-index">05 / EDUCATION 🎓</span><h2>Academic <em>background.</em></h2></div>
-      <div class="education-list">
-        <div><span>2019 — 2024</span><strong>PhD Studies (Drop-out / ABD)</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Research topic: <em>“Online Detection of Change Points Using Artificial Neural Networks”</em>.</p></div>
-        <div><span>2015 — 2017</span><strong>Master’s Degree — Applied Mathematics in Finance, Insurance & Biostatistics</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Dissertation thesis: <em>“Stochastic Analysis of Road Traffic”</em>.</p></div>
-        <div><span>2011 — 2014</span><strong>Bachelor’s Degree — Applied Mathematics</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Bachelor’s thesis: <em>“Elements of Curves and Surfaces with Applications in Computer Graphics”</em>.</p></div>
+      <div class="section-head">
+        <span class="section-index">05 / EDUCATION 🎓</span>
+        <h2>Academic <em>background.</em></h2>
       </div>
-      <div class="certs"><h3>🏅 Selected certifications</h3><p>Stanford University Machine Learning (Coursera) · Deep Learning Specialization (Neural Networks, Hyperparameter Tuning, Structuring ML Projects, CNNs, Sequence Models) · IBM Certified Specialist (SPSS Statistics, SPSS Modeler Professional, IBM Cognos TM1 Data Analysis)</p></div>
+      <div class="cv-toolbar">
+        <span class="cv-toolbar-label">CV SECTION · DEGREES & CERTIFICATIONS</span>
+        <button type="button" class="collapse-toggle-btn" data-target="panel-education" aria-expanded="false">
+          <span class="toggle-text">Expand</span>
+          <span class="chevron">▼</span>
+        </button>
+      </div>
+      <div class="collapsible-panel is-collapsed" id="panel-education">
+        <div class="collapsible-inner" style="padding-top: 28px;">
+          <div class="education-list">
+            <div><span>2019 — 2024</span><strong>PhD Studies (Drop-out / ABD)</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Research topic: <em>“Online Detection of Change Points Using Artificial Neural Networks”</em>.</p></div>
+            <div><span>2015 — 2017</span><strong>Master’s Degree — Applied Mathematics in Finance, Insurance & Biostatistics</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Dissertation thesis: <em>“Stochastic Analysis of Road Traffic”</em>.</p></div>
+            <div><span>2011 — 2014</span><strong>Bachelor’s Degree — Applied Mathematics</strong><p>Faculty of Mathematics and Computer Science, University of Bucharest — Bachelor’s thesis: <em>“Elements of Curves and Surfaces with Applications in Computer Graphics”</em>.</p></div>
+          </div>
+          <div class="certs"><h3>🏅 Selected certifications</h3><p>Stanford University Machine Learning (Coursera) · Deep Learning Specialization (Neural Networks, Hyperparameter Tuning, Structuring ML Projects, CNNs, Sequence Models) · IBM Certified Specialist (SPSS Statistics, SPSS Modeler Professional, IBM Cognos TM1 Data Analysis)</p></div>
+        </div>
+      </div>
     </section>
 
     <!-- EXPLICIT CONTACT FORM SECTION -->
@@ -1228,6 +1353,68 @@
     themeToggle.addEventListener('click', () => {
       const current = root.getAttribute('data-theme');
       applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Collapsible CV Sections (collapsed by default)
+    const sectionButtons = document.querySelectorAll('.collapse-toggle-btn[data-target]');
+    const cvAllToggle = document.getElementById('cvAllToggle');
+
+    function setSectionCollapsed(btn, collapsed) {
+      const targetId = btn.getAttribute('data-target');
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.querySelector('.toggle-text').textContent = collapsed ? 'Expand' : 'Collapse';
+      panel.classList.toggle('is-collapsed', collapsed);
+
+      if (!collapsed && typeof renderMathInElement === 'function') {
+        renderMathInElement(panel, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function syncAllToggleLabel() {
+      const allCollapsed = Array.from(sectionButtons).every(
+        btn => btn.getAttribute('aria-expanded') === 'false'
+      );
+      cvAllToggle.setAttribute('aria-pressed', String(allCollapsed));
+      cvAllToggle.innerHTML = allCollapsed
+        ? '<span>📄 Expand CV</span>'
+        : '<span>📄 Collapse CV</span>';
+    }
+
+    sectionButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        setSectionCollapsed(btn, isExpanded);
+        syncAllToggleLabel();
+      });
+    });
+
+    cvAllToggle.addEventListener('click', () => {
+      const shouldCollapse = cvAllToggle.getAttribute('aria-pressed') === 'false';
+      sectionButtons.forEach(btn => setSectionCollapsed(btn, shouldCollapse));
+      syncAllToggleLabel();
+    });
+
+    // Auto-expand CV section when navigated to via anchor link
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href').slice(1);
+        const targetSection = document.getElementById(id);
+        if (!targetSection) return;
+        const toggleBtn = targetSection.querySelector('.collapse-toggle-btn[data-target]');
+        if (toggleBtn && toggleBtn.getAttribute('aria-expanded') === 'false') {
+          setSectionCollapsed(toggleBtn, false);
+          syncAllToggleLabel();
+        }
+      });
     });
 
     // Contact Form Handler
