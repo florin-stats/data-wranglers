@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- KaTeX for crisp LaTeX math rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdfelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {
@@ -553,7 +553,7 @@
     </nav>
     <div class="topbar-actions">
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme">
-        <span id="themeIcon">SUN</span>
+        <span id="themeIcon">💡</span>
         <span id="themeLabel">Light</span>
       </button>
       <a class="nav-cta" href="index.html#contact">Get in touch</a>
@@ -810,10 +810,10 @@
       root.setAttribute('data-theme', theme);
       localStorage.setItem('portfolio-theme', theme);
       if (theme === 'dark') {
-        themeIcon.textContent = 'SUN';
+        themeIcon.textContent = '💡';
         themeLabel.textContent = 'Light';
       } else {
-        themeIcon.textContent = 'MOON';
+        themeIcon.textContent = '🌑';
         themeLabel.textContent = 'Dark';
       }
     }

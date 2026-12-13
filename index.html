@@ -650,7 +650,7 @@
     </nav>
     <div class="topbar-actions">
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme">
-        <span id="themeIcon">SUN</span>
+        <span id="themeIcon">💡</span>
         <span id="themeLabel">Light</span>
       </button>
       <a class="nav-cta" href="#contact">Get in touch</a>
@@ -803,10 +803,10 @@
       root.setAttribute('data-theme', theme);
       localStorage.setItem('portfolio-theme', theme);
       if (theme === 'dark') {
-        themeIcon.textContent = 'SUN';
+        themeIcon.textContent = '💡';
         themeLabel.textContent = 'Light';
       } else {
-        themeIcon.textContent = 'MOON';
+        themeIcon.textContent = '🌑';
         themeLabel.textContent = 'Dark';
       }
     }
