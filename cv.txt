@@ -1,0 +1,195 @@
+Mihai-Florin ALEXANDRESCU (Sr. Data Scientist, R&D)
+===============================================================================================
+Contact Info:
+    ● Telephone:  +40 735 718 818                                   
+    ● E-mail:     mihai.florin.alexandrescu@gmail.com
+
+Languages:
+   ● Romanian  (native)
+   ● English   (fluent - C2 level)
+   ● French    (extremely basic)
+
+===============================================================================================
+           |
+Education: |
+-----------+
+
+   ● 2019 – 2024 – PhD (Drop-out) at the Faculty of Mathematics and Computer Science at
+      the University of Bucharest, with the subject “Online Detection of Change Points
+      Using Artificial Neural Networks”
+   ● 2015 - 2017 – Master’s at the Faculty of Mathematics and Computer Science at
+      the University of Bucharest (Applied Mathematics in Finance, Insurance and
+      Biostatistics specialization) with dissertation thesis titled “Stochastic Analysis of
+      Road Traffic”
+   ● 2011 - 2014 – Bachelor’s at the Faculty of Mathematics and Computer Science
+      at the University of Bucharest (Applied Mathematics specialization) with
+      bachelor’s project titled: “Elements of Curves and Surfaces with Applications in
+      Computer Graphics”
+
+===============================================================================================
+                |
+Tools & Skills: |
+----------------+
+
+   ● Languages & Frameworks: Python (Tensorflow, Keras, pandas, numpy, SpaCy,
+      nltk, scikit-learn, openCV, FastAPI, Flask, multiprocessing/threading, Airflow,
+      Luigi, various recommender system libraries, pyspark, etc.), R, SQL.
+   ● Dbs: SQL (MySQL, DuckDB mostly), Neo4J (Cypher), RabbitMQ, Hadoop (spark
+      mostly, both in PySpark and Scala), KQL
+   ● Cloud: AWS, Azure; Other: docker, bash, git, unix/linux stuff
+
+===============================================================================================
+                      |
+Scientific Interests: |
+----------------------+
+
+      Data Mining, Data Analysis, Mathematical Modeling, Information Retrieval,
+      Recommendation Systems, Statistics, Econometrics, Time Series Analysis,
+      Machine Learning and Deep Learning, Probability and Stochastic Processes,
+      Operations Research and Optimization, Natural Language Processing, Computer Vision.
+
+===============================================================================================
+            |
+Experience: |
+------------+
+
+    ● December 2023 – Present – Independent Sr. Data Scientist & ML Engineer
+       (Applied Science, Data Engineering, R&D Prototyping)
+
+       ○ Client Engagement: Coreso [Power Systems, Electrical Grids], Brussels (BE)
+          (December 2023 – Present | Primary Engagement)
+          ▪ Fully or partially automating decision making in Security Analysis setting
+          ▪ End-to-end project ownership in high-ambiguity environments with minimal supervision
+          ▪ Project for Optimization of Security of Electrical Grid for the entire EU
+          ▪ Developing Airflow and DBT data pipelines
+
+       ○ Client Engagement: Addium [AgriTech], USA
+          (January 2024 – January 2025 | R&D Project)
+          ▪ Focused primarily on Time Series data and Computer Vision
+          ▪ Modifying computer vision models for various agricultural use cases
+          ▪ Created an accurate model for computing total volume in drip-drain
+             stations across varying sampling rates
+          ▪ Built POCs for faulty sensor data detection in drip-drain stations (combining
+             simple anomaly detection and custom models)
+          ▪ Analyzed time series data to determine optimal crop steering and dryback
+          ▪ Assessed implementation feasibility of Senior Scientist models against production data
+
+-----------------------------------------------------------------------------------------------
+
+    ● August 2022 – December 2023 – Sr. Data Scientist (Tech Lead) at
+       Riverbed [Time Series, Networking], Bucharest (RO)
+          ○ POC for various graph-exploration methods in Computer Networks for
+             various tenants. Heavily optimized a PageRank algorithm in production
+             using basic linear algebra.
+          ○ Designed and implemented multiple scalable univariate time series
+             anomaly and change-point detection methods (one, awaiting patent)
+          ○ Architected an MLOps model testing and validation framework for time
+             series anomaly detection, as well as a library for general Data Science
+             tasks.
+          ○ Time series models (Forecasting, Anomaly Detection, Change-point
+             Detection) in networks; Research and Development role with emphasis on
+             Researching; POCs built from scratch or from research papers (some,
+             awaiting patent)
+          ○ Code reviews, mentoring, documentation, good software engineering
+             practices
+          ○ Tools: Python, R, KQL, AzureML, Neo4J (Cypher), etc.
+
+-----------------------------------------------------------------------------------------------
+
+    ● January 2021 – August 2022 – Sr. Data Scientist (Machine
+       Learning Engineering, R&D) at Smart-X Net Apps [Live Streaming], Bucharest (RO)
+          ○ Improved an existing sorting model using a drastic change of architecture
+             and better statistical model (>10% conversion rate increase after A/B
+             tests)
+          ○ Architected and designed a unified model training and evaluation framework for
+             hyper-parameter tuning for Recommendation Engines (some using graph-based
+             methods) across multiple libraries
+          ○ Implemented a scalable collaborative-filtering recommendation system from
+             scratch using back-end in Lua with Redis as well as Python
+          ○ Launched an application in production that detects malicious HTTP requests
+             on various endpoints, using ElasticSearch back-end with Python code (XSS, SQL
+             injection)
+          ○ Various image detection POCs and a few dashboards
+
+-----------------------------------------------------------------------------------------------
+
+    ● July 2020 – January 2021 – Data Scientist (Team Lead) at Intuitext [Educational Platform, 
+       Learning Management System], Bucharest (RO)
+          ○ Creating mathematical models and proof-of-concepts, documenting code
+             and findings for educational data mining/learning management system
+          ○ POC for an Augmented Reality project (Python, OpenCV)
+          ○ Designed a reporting system made using Dash and Plotly with Python, as
+             well as data pipelining tools such as Luigi and Airflow
+          ○ Designed and launched into production a system that recommends
+             exercises based on students' past failures
+          ○ Assigning tasks to other junior data scientists
+
+-----------------------------------------------------------------------------------------------
+
+    ● July 2019 – July 2020 – Data Scientist at Enghouse Networks, Bucharest (RO)
+          ○ Creating mathematical models and proof-of-concepts, documenting code
+             and findings
+          ○ Determining use cases for various business units
+          ○ POC: Recommendation System for LiveTV and VOD assets
+          ○ POC: Alert Correlation in Radio Transmission Network
+          ○ Text2ElasticSearchQuery (NLP): Launched an API that translates
+             natural language into Lucene queries
+          ○ Basic Network Topology analysis using Neo4J
+          ○ Tools (in order of importance): Python, R, SQL (Oracle, PostgreSQL),
+             Cypher (Neo4J)
+
+-----------------------------------------------------------------------------------------------
+
+    ● July 2017 – June 2019 – Data Scientist at Smart-X Net Apps [Live Streaming], Bucharest (RO)
+          ○ Creating mathematical models (Fraud Detection, Churn Prevention, Live
+             Recommendation System, Statistical Sorting, Sales Forecasting, Object
+             Detection, etc.)
+          ○ Researching (scientific articles)
+          ○ Analyzing and manipulating datasets
+          ○ Deployment in production using Docker/Spinnaker/GitLab - defining
+             proof-of-concepts, thoroughly documenting work - minor reporting
+          ○ Data engineering and creating data applications
+          ○ Tools (in order of importance): R, MySQL/PostgreSQL, Cypher (Neo4J),
+             Python
+
+-----------------------------------------------------------------------------------------------
+
+    ● January 2016 – July 2017 – IT Consultant and Trainer (on Statistics
+       and Data Mining software) at Romsym Data, Bucharest (RO)
+          ○ Extensive statistics knowledge and identifying use cases on datasets
+             given by clients
+          ○ Technical pre-sales consultant on statistics and data mining software
+          ○ Used SPSS Statistics, SPSS Modeler (data mining workbench), Eviews
+             (econometrics), Minitab (statistics)
+          ○ Courses and presentations made for statistics and data mining tools
+
+===============================================================================================
+                                   |
+Research Collaborations:           |
+-----------------------------------+
+
+    ● IMT Bucharest (National Institute for R&D in Microtechnologies) [Medical, Cancer Research]
+       External Research Collaborator / Associate Research Scientist (June 2023 – Present)
+          ○ Collaborative R&D partnership focused on oncology and medical data science
+          ○ Developing multimodal machine learning models combining medical imaging 
+             features with clinical datasets
+
+===============================================================================================
+                       |
+(Some) certifications: |
+-----------------------+
+
+    ● Coursera Stanford University – Machine Learning Course
+    ● Coursera Deep Learning Specialization:
+
+       – Neural Networks and Deep Learning
+       – Improving Deep Neural Networks: Hyperparameter tuning,
+       Regularization and Optimization
+       – Structuring Machine Learning Projects
+       – Convolutional Neural Networks
+       – Sequence Models
+
+    ● IBM Certified Specialist – SPSS Statistics Level 1 v2
+    ● IBM Certified Specialist – SPSS Modeler Professional v3
+    ● IBM Certified Specialist – IBM Cognos TM1 10.1 Data Analysis
+
