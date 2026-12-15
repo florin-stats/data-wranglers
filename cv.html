@@ -10,16 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- KaTeX for crisp LaTeX math rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdfelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {
-      delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '$', right: '$', display: false}
-      ],
-      throwOnError: false
-    });"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
 
   <style>
     :root {
@@ -327,12 +333,16 @@
     }
 
     .project-formula {
-      font-size: 0.85rem;
-      padding: 8px 10px;
+      font-size: 0.82rem;
+      padding: 10px 12px;
       background: var(--math-box-bg);
       border-radius: 6px;
       margin-bottom: 16px;
-      overflow-x: auto;
+      overflow-x: visible;
+    }
+
+    .project-formula .katex-display {
+      margin: 0.2em 0;
     }
 
     .chips {
@@ -586,7 +596,7 @@
           <div class="project-top"><span>01</span><span class="project-type">TIME SERIES &amp; STOCHASTICS</span></div>
           <h3>Time series, anomaly and change-point detection, stochastic processes</h3>
           <p>General experience across time-series forecasting, stochastic process modeling, univariate telemetry anomaly detection, and structural change-point detection—including patent-pending R&amp;D and faulty-sensor detection.</p>
-          <div class="project-formula">$$\hat{\tau} = \arg\min_{k} \Big[\mathcal{C}(x_{1:k}) + \mathcal{C}(x_{(k+1):n})\Big]$$</div>
+          <div class="project-formula">$$\begin{aligned} \hat{\tau} &= \arg\min_{k} \Big[\mathcal{C}(x_{1:k}) \\ &\qquad + \mathcal{C}(x_{(k+1):n})\Big] \end{aligned}$$</div>
           <div class="chips"><span>Python</span><span>R</span><span>Stochastic Processes</span><span>Change-Point</span></div>
         </article>
 
@@ -594,7 +604,7 @@
           <div class="project-top"><span>02</span><span class="project-type">RECOMMENDERS &amp; GRAPHS</span></div>
           <h3>Recommender systems and general graph modeling</h3>
           <p>Collaborative filtering and ranking models, adaptive student exercise engines, linear-algebra optimized PageRank, and multi-tenant network graph modeling.</p>
-          <div class="project-formula">$$\hat{r}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^\top \mathbf{q}_i$$</div>
+          <div class="project-formula">$$\begin{aligned} \hat{r}_{ui} &= \mu + b_u + b_i \\ &\quad + \mathbf{p}_u^\top \mathbf{q}_i \end{aligned}$$</div>
           <div class="chips"><span>Python</span><span>Neo4j</span><span>Lua / Redis</span><span>Graph Analytics</span></div>
         </article>
 
@@ -602,7 +612,7 @@
           <div class="project-top"><span>03</span><span class="project-type">BUSINESS &amp; STRATEGY</span></div>
           <h3>Business alignment &amp; stakeholder communication</h3>
           <p>Translating ambiguous business problems into clear mathematical formulations and measurable KPIs—bridging executive stakeholders, domain experts, and engineering teams through pre-sales consulting, technical workshops, and pragmatic delivery.</p>
-          <div class="project-formula">$$\text{Business Goal} \;\Longleftrightarrow\; \arg\max_{\pi} \mathbb{E}\big[\text{ROI}(\pi)\big]$$</div>
+          <div class="project-formula">$$\begin{gathered} \text{Business Goal} \\ \Updownarrow \\ \arg\max_{\pi} \mathbb{E}\big[\text{ROI}(\pi)\big] \end{gathered}$$</div>
           <div class="chips"><span>Stakeholder Alignment</span><span>KPI Framing</span><span>Technical Workshops</span><span>Pre-Sales</span></div>
         </article>
 
@@ -610,7 +620,7 @@
           <div class="project-top"><span>04</span><span class="project-type">COMPUTER VISION</span></div>
           <h3>Computer Vision</h3>
           <p>Applied computer-vision architectures across agricultural telemetry, medical imaging workflows, object detection, and real-time OpenCV / AR prototypes.</p>
-          <div class="project-formula">$$(\mathbf{I} * \mathbf{K})(x, y) = \sum_{u,v} I(x+u, y+v)\,K(u, v)$$</div>
+          <div class="project-formula">$$\begin{aligned} (\mathbf{I} * \mathbf{K})(x, y) &= \sum_{u,v} I(x+u, y+v) \\ &\qquad \cdot K(u, v) \end{aligned}$$</div>
           <div class="chips"><span>OpenCV</span><span>TensorFlow</span><span>Keras</span><span>Python</span></div>
         </article>
 
@@ -618,7 +628,7 @@
           <div class="project-top"><span>05</span><span class="project-type">MATH &amp; OR</span></div>
           <h3>Statistics, operational research and general mathematical modeling</h3>
           <p>Mathematical formulation, hypothesis testing, econometrics, biostatistics, and optimization / operations research for high-stakes decision-making and grid/resource allocation.</p>
-          <div class="project-formula">$$\min_{x \in \mathcal{F}} f(x) \quad \text{s.t.} \quad g_i(x) \le 0, \; h_j(x) = 0$$</div>
+          <div class="project-formula">$$\begin{aligned} &\min_{x \in \mathcal{F}} f(x) \\ &\text{s.t.}\;\; g_i(x) \le 0,\; h_j(x) = 0 \end{aligned}$$</div>
           <div class="chips"><span>Optimization</span><span>Statistics</span><span>Econometrics</span><span>Python / R</span></div>
         </article>
 
@@ -626,7 +636,7 @@
           <div class="project-top"><span>06</span><span class="project-type">DATA ENG &amp; MLOPS</span></div>
           <h3>Data Engineering / MLOps</h3>
           <p>End-to-end ETL and transformation pipelines, model testing and validation frameworks, automated retraining/evaluation suites, and containerized production deployments.</p>
-          <div class="project-formula">$$\mathcal{L}_{\text{prod}} = \mathcal{L}_{\text{task}}(\hat{y}, y) + \lambda\,\mathcal{D}_{\text{drift}}\big(P_{\text{train}} \,\|\, P_{\text{live}}\big)$$</div>
+          <div class="project-formula">$$\begin{aligned} \mathcal{L}_{\text{prod}} &= \mathcal{L}_{\text{task}}(\hat{y}, y) \\ &\quad + \lambda\,\mathcal{D}_{\text{drift}}\big(P_{\text{train}} \,\|\, P_{\text{live}}\big) \end{aligned}$$</div>
           <div class="chips"><span>Airflow</span><span>DBT</span><span>Docker</span><span>CI/CD &amp; Cloud</span></div>
         </article>
       </div>
