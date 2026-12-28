@@ -970,7 +970,82 @@
             <div class="form-group">
               <label for="inquiryType">Inquiry Type <span>*</span></label>
               <select id="inquiryType" name="topic" required>
-                <option value="End-to-End ML Pipeline">End-to-End ML / Data Pipeline</option>
-                <option value="Applied R&D Consulting">Applied R&amp;D / Prototyping</option>
-                <option value="Advisory / Architecture Audit">Architecture Audit / Advisory</option>
-                <option value="
+                <option value="End-to-End ML Pipeline">🛠️ End-to-End ML / Data Pipeline</option>
+                <option value="Applied R&D Consulting">🔬 Applied R&amp;D / Prototyping</option>
+                <option value="Advisory / Architecture Audit">🧭 Architecture Audit / Advisory</option>
+                <option value="Full-time / Fractional Role">💼 Role / Collaboration Opportunity</option>
+                <option value="Other">💬 General Enquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="projectDetails">Problem Statement &amp; Timeline <span>*</span></label>
+            <textarea id="projectDetails" name="message" placeholder="Briefly describe your data challenge, goals, tech stack, and ideal timeline..." required></textarea>
+          </div>
+
+          <button type="submit" class="button primary" style="width: 100%;">Send Message</button>
+          <p class="form-note">Your details are strictly confidential and will open a pre-filled email draft directly to my inbox.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© <span id="year"></span> Mihai-Florin ALEXANDRESCU · DATA WRANGLERS S.R.L.</span>
+    <span>DATA SCIENCE · MACHINE LEARNING · R&amp;D</span>
+    <a href="#top">BACK TO TOP</a>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggle with localStorage persistence (defaults to dark mode)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('portfolio-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '💡';
+        themeLabel.textContent = 'Light';
+      } else {
+        themeIcon.textContent = '🌑';
+        themeLabel.textContent = 'Dark';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Contact Form Handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const company = document.getElementById('companyName').value.trim() || 'N/A';
+      const topic = document.getElementById('inquiryType').value;
+      const message = document.getElementById('projectDetails').value.trim();
+
+      const subject = encodeURIComponent(`[${topic}] Inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Company: ${company}\n` +
+        `Inquiry Type: ${topic}\n\n` +
+        `Problem Statement & Details:\n${message}`
+      );
+
+      window.location.href = `mailto:mihai.florin.alexandrescu@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
