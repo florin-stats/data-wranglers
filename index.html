@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mihai-Florin Alexandrescu — Senior Data Scientist, R&D & Machine Learning Engineering portfolio.">
   <title>MIHAI-FLORIN ALEXANDRESCU — Data Science & R&D | DATA WRANGLERS S.R.L. | Focus: Applied Math, ML and R&D | Based in: Brussels / Bucharest / EU | Core Stack: Python · SQL · R</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 6h12a14 14 0 0 1 0 28H8V6zm22 0 7 28 7-18 7 18 7-28' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,6 +45,7 @@
       --form-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
       --focus-ring: rgba(37, 99, 235, 0.12);
       --math-box-bg: #f1f5f9;
+      --logo-glow: none;
       --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'DM Mono', monospace;
     }
@@ -70,6 +72,7 @@
       --form-shadow: 0 8px 25px -4px rgba(0, 0, 0, 0.4);
       --focus-ring: rgba(52, 211, 153, 0.2);
       --math-box-bg: rgba(52, 211, 153, 0.06);
+      --logo-glow: drop-shadow(0 0 8px rgba(52, 211, 153, 0.25));
     }
 
     *, *::before, *::after {
@@ -120,8 +123,16 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 28px;
+      flex-shrink: 0;
+      filter: var(--logo-glow);
+      transition: filter 0.25s ease;
     }
 
     .topbar-formula {
@@ -277,17 +288,15 @@
       transform: translateY(-1px);
     }
 
-    .hero-mark {
+    .hero .brand-logo {
       position: absolute;
       right: 24px;
-      bottom: 64px;
-      font-size: 5rem;
-      font-weight: 800;
-      color: var(--watermark);
+      bottom: 56px;
+      width: 240px;
+      height: auto;
+      opacity: 0.72;
       user-select: none;
       pointer-events: none;
-      letter-spacing: -0.04em;
-      transition: color 0.25s ease;
     }
 
     /* Intro Section */
@@ -709,7 +718,7 @@
         grid-template-columns: 1fr;
         gap: 16px;
       }
-      .hero-mark {
+      .hero .brand-logo {
         display: none;
       }
     }
@@ -718,6 +727,37 @@
 <body>
   <header class="topbar">
     <div class="brand-group">
+      <a href="#top" aria-label="DATA WRANGLERS home">
+        <svg class="brand-logo" viewBox="0 0 110 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="dwGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="55%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 10H30C42 10 48 19 48 32C48 45 42 54 30 54H14V10Z" stroke="url(#dwGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+          <line x1="14" y1="32" x2="36" y2="32" stroke="url(#dwGrad)" stroke-width="2.4"/>
+          <line x1="14" y1="10" x2="36" y2="32" stroke="url(#dwGrad)" stroke-width="2"/>
+          <line x1="14" y1="54" x2="36" y2="32" stroke="url(#dwGrad)" stroke-width="2"/>
+          <line x1="48" y1="32" x2="54" y2="10" stroke="url(#dwGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="48" y1="32" x2="65" y2="54" stroke="url(#dwGrad)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+          <path d="M54 10L65 54L78 24L91 54L102 10" stroke="url(#dwGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="54" y1="10" x2="91" y2="54" stroke="url(#dwGrad)" stroke-width="1.8" opacity="0.8"/>
+          <line x1="78" y1="24" x2="65" y2="54" stroke="url(#dwGrad)" stroke-width="1.8" opacity="0.8"/>
+          <line x1="102" y1="10" x2="65" y2="54" stroke="url(#dwGrad)" stroke-width="1.8" opacity="0.8"/>
+          <circle cx="14" cy="10" r="4.2" fill="#34d399"/>
+          <circle cx="14" cy="32" r="4.2" fill="#34d399"/>
+          <circle cx="14" cy="54" r="4.2" fill="#34d399"/>
+          <circle cx="36" cy="32" r="4.2" fill="#34d399"/>
+          <circle cx="48" cy="32" r="3.8" fill="#38bdf8"/>
+          <circle cx="54" cy="10" r="4.2" fill="#38bdf8"/>
+          <circle cx="78" cy="24" r="4.2" fill="#38bdf8"/>
+          <circle cx="102" cy="10" r="4.2" fill="#3b82f6"/>
+          <circle cx="65" cy="54" r="4.2" fill="#38bdf8"/>
+          <circle cx="91" cy="54" r="4.2" fill="#3b82f6"/>
+        </svg>
+      </a>
       <a class="brand" href="#top">DATA WRANGLERS - Mihai-Florin ALEXANDRESCU <span>.</span></a>
       <span class="topbar-formula" aria-hidden="true">$\sqrt{n}(\bar{X}_n - \mu) \xrightarrow{d} \mathcal{N}(0, \sigma^2)$</span>
     </div>
@@ -725,7 +765,7 @@
       <a href="#intro">Intro</a>
       <a href="#about">About</a>
       <a href="#work-and-tools">Work &amp; Tools</a>
-<!--      <a href="#contact">Contact</a>-->
+      <a href="#contact">Contact</a>
       <a class="nav-cv-link" href="cv.html">CV</a>
     </nav>
     <div class="topbar-actions">
@@ -742,7 +782,35 @@
       <div class="eyebrow"><span class="pulse"></span> DATA SCIENCE · MACHINE LEARNING · R&amp;D</div>
       <h1>Turning complex data<br>into <em>useful systems.</em></h1>
       <p class="hero-copy">Senior Data Scientist working across applied science, machine learning research and data engineering — from early prototypes to production systems.</p>
-      <div class="hero-mark" aria-hidden="true">DS<span>/</span>AI</div>
+      <svg class="brand-logo" viewBox="0 0 110 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="dwGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <path d="M14 10H30C42 10 48 19 48 32C48 45 42 54 30 54H14V10Z" stroke="url(#dwGradHero)" stroke-width="3.2" stroke-linejoin="round"/>
+        <line x1="14" y1="32" x2="36" y2="32" stroke="url(#dwGradHero)" stroke-width="2.4"/>
+        <line x1="14" y1="10" x2="36" y2="32" stroke="url(#dwGradHero)" stroke-width="2"/>
+        <line x1="14" y1="54" x2="36" y2="32" stroke="url(#dwGradHero)" stroke-width="2"/>
+        <line x1="48" y1="32" x2="54" y2="10" stroke="url(#dwGradHero)" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="48" y1="32" x2="65" y2="54" stroke="url(#dwGradHero)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+        <path d="M54 10L65 54L78 24L91 54L102 10" stroke="url(#dwGradHero)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="54" y1="10" x2="91" y2="54" stroke="url(#dwGradHero)" stroke-width="1.8" opacity="0.8"/>
+        <line x1="78" y1="24" x2="65" y2="54" stroke="url(#dwGradHero)" stroke-width="1.8" opacity="0.8"/>
+        <line x1="102" y1="10" x2="65" y2="54" stroke="url(#dwGradHero)" stroke-width="1.8" opacity="0.8"/>
+        <circle cx="14" cy="10" r="4.2" fill="#34d399"/>
+        <circle cx="14" cy="32" r="4.2" fill="#34d399"/>
+        <circle cx="14" cy="54" r="4.2" fill="#34d399"/>
+        <circle cx="36" cy="32" r="4.2" fill="#34d399"/>
+        <circle cx="48" cy="32" r="3.8" fill="#38bdf8"/>
+        <circle cx="54" cy="10" r="4.2" fill="#38bdf8"/>
+        <circle cx="78" cy="24" r="4.2" fill="#38bdf8"/>
+        <circle cx="102" cy="10" r="4.2" fill="#3b82f6"/>
+        <circle cx="65" cy="54" r="4.2" fill="#38bdf8"/>
+        <circle cx="91" cy="54" r="4.2" fill="#3b82f6"/>
+      </svg>
     </section>
 
     <!-- INTRO SECTION -->
@@ -753,7 +821,7 @@
           <div class="intro-tagline">End-to-End Engineering · T-Shaped Expertise · Measurable Impact</div>
           <h2>Pragmatic data science built for real-world production.</h2>
           <div class="intro-statement">
-            “Senior Data Scientist with a dozen years of experience with <em>zero tolerance for bullshit</em>. I will create and maintain pipelines with a T-shaped depth-and-width attitude. I love diving deep, and also going wide.”
+            “Senior Data Scientist with a dozen years of experience with zero tolerance for nonsense. I will create and maintain pipelines with a T-shaped depth-and-width attitude. I love diving deep, and also going wide.”
           </div>
           <p class="elaboration">
             Over the past twelve years, I have focused on bridging the gap between rigorous mathematical research and dependable software engineering. Rather than chasing vanity metrics or fragile proof-of-concepts, I prioritize verifiable business outcomes, clean data architecture, and maintainable systems. Whether the challenge calls for deep specialization in stochastic modeling, time-series anomaly detection, and custom optimization algorithms—or broad ownership across ingestion pipelines, MLOps validation, and cross-functional technical leadership—I bring the versatility required to take complex initiatives from initial hypothesis to resilient production.
@@ -905,79 +973,4 @@
                 <option value="End-to-End ML Pipeline">End-to-End ML / Data Pipeline</option>
                 <option value="Applied R&D Consulting">Applied R&amp;D / Prototyping</option>
                 <option value="Advisory / Architecture Audit">Architecture Audit / Advisory</option>
-                <option value="Full-time / Fractional Role">Role / Collaboration Opportunity</option>
-                <option value="Other">General Enquiry</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="projectDetails">Problem Statement &amp; Timeline <span>*</span></label>
-            <textarea id="projectDetails" name="message" placeholder="Briefly describe your data challenge, goals, tech stack, and ideal timeline..." required></textarea>
-          </div>
-
-          <button type="submit" class="button primary" style="width: 100%;">Send Message</button>
-          <p class="form-note">Your details are strictly confidential and will open a pre-filled email draft directly to my inbox.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer wrap">
-    <span>© <span id="year"></span> Mihai-Florin ALEXANDRESCU · DATA WRANGLERS S.R.L.</span>
-    <span>DATA SCIENCE · MACHINE LEARNING · R&amp;D</span>
-    <a href="#top">BACK TO TOP</a>
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Theme Toggle with localStorage persistence (defaults to dark mode)
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeLabel = document.getElementById('themeLabel');
-
-    function applyTheme(theme) {
-      root.setAttribute('data-theme', theme);
-      localStorage.setItem('portfolio-theme', theme);
-      if (theme === 'dark') {
-        themeIcon.textContent = '💡';
-        themeLabel.textContent = 'Light';
-      } else {
-        themeIcon.textContent = '🌑';
-        themeLabel.textContent = 'Dark';
-      }
-    }
-
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    // Contact Form Handler
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      const email = document.getElementById('senderEmail').value.trim();
-      const company = document.getElementById('companyName').value.trim() || 'N/A';
-      const topic = document.getElementById('inquiryType').value;
-      const message = document.getElementById('projectDetails').value.trim();
-
-      const subject = encodeURIComponent(`[${topic}] Inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Company: ${company}\n` +
-        `Inquiry Type: ${topic}\n\n` +
-        `Problem Statement & Details:\n${message}`
-      );
-
-      window.location.href = `mailto:mihai.florin.alexandrescu@gmail.com?subject=${subject}&body=${body}`;
-    });
-  </script>
-</body>
-</html>
+                <option value="
