@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Card — Mihai-Florin ALEXANDRESCU | DATA WRANGLERS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05080f;
+      --card-bg: #090d16;
+      --card-surface: #0f1623;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-light: #64748b;
+      --border: #1e293b;
+      --accent: #34d399;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 40px 24px;
+      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Standard 3.5" x 2" ratio scaled up for crisp screen viewing */
+    .card {
+      position: relative;
+      width: 560px;
+      max-width: 100%;
+      aspect-ratio: 3.5 / 2;
+      background: linear-gradient(145deg, #0b1120 0%, #090d16 60%, #0d1526 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(52, 211, 153, 0.06) inset;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #34d399 0%, #38bdf8 55%, #3b82f6 100%);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 60px;
+      height: 35px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.28));
+    }
+
+    .company-name {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .location-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(15, 22, 35, 0.75);
+      white-space: nowrap;
+    }
+
+    .card-middle {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-middle h1 {
+      font-size: 1.72rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-middle h1 span {
+      color: var(--accent);
+    }
+
+    .role {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .card-bottom {
+      position: relative;
+      z-index: 1;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .contact-list a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+    }
+
+    .contact-list .label {
+      color: var(--text-light);
+      margin-right: 8px;
+    }
+
+    .print-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 9px 18px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card-surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 26px;
+        aspect-ratio: auto;
+        gap: 24px;
+      }
+      .card-top {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+      .card {
+        width: 3.5in;
+        height: 2in;
+        padding: 0.22in 0.26in;
+        box-shadow: none;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .brand-logo {
+        width: 42px;
+        height: 25px;
+      }
+      .card-middle h1 {
+        font-size: 12.5pt;
+      }
+      .role,
+      .contact-list,
+      .company-name,
+      .location-badge {
+        font-size: 6.2pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="card" aria-label="Business Card for Mihai-Florin Alexandrescu">
+    <div class="card-top">
+      <div class="brand-lockup">
+        <svg class="brand-logo" viewBox="0 0 110 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="dwCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="55%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 10H30C42 10 48 19 48 32C48 45 42 54 30 54H14V10Z" stroke="url(#dwCardGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+          <line x1="14" y1="32" x2="36" y2="32" stroke="url(#dwCardGrad)" stroke-width="2.4"/>
+          <line x1="14" y1="10" x2="36" y2="32" stroke="url(#dwCardGrad)" stroke-width="2"/>
+          <line x1="14" y1="54" x2="36" y2="32" stroke="url(#dwCardGrad)" stroke-width="2"/>
+          <line x1="48" y1="32" x2="54" y2="10" stroke="url(#dwCardGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="48" y1="32" x2="65" y2="54" stroke="url(#dwCardGrad)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+          <path d="M54 10L65 54L78 24L91 54L102 10" stroke="url(#dwCardGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="54" y1="10" x2="91" y2="54" stroke="url(#dwCardGrad)" stroke-width="1.8" opacity="0.8"/>
+          <line x1="78" y1="24" x2="65" y2="54" stroke="url(#dwCardGrad)" stroke-width="1.8" opacity="0.8"/>
+          <line x1="102" y1="10" x2="65" y2="54" stroke="url(#dwCardGrad)" stroke-width="1.8" opacity="0.8"/>
+          <circle cx="14" cy="10" r="4.2" fill="#34d399"/>
+          <circle cx="14" cy="32" r="4.2" fill="#34d399"/>
+          <circle cx="14" cy="54" r="4.2" fill="#34d399"/>
+          <circle cx="36" cy="32" r="4.2" fill="#34d399"/>
+          <circle cx="48" cy="32" r="3.8" fill="#38bdf8"/>
+          <circle cx="54" cy="10" r="4.2" fill="#38bdf8"/>
+          <circle cx="78" cy="24" r="4.2" fill="#38bdf8"/>
+          <circle cx="102" cy="10" r="4.2" fill="#3b82f6"/>
+          <circle cx="65" cy="54" r="4.2" fill="#38bdf8"/>
+          <circle cx="91" cy="54" r="4.2" fill="#3b82f6"/>
+        </svg>
+        <span class="company-name">DATA WRANGLERS</span>
+      </div>
+      <span class="location-badge">Brussels · Bucharest · EU</span>
+    </div>
+
+    <div class="card-middle">
+      <h1>Mihai-Florin ALEXANDRESCU<span>.</span></h1>
+      <p class="role">Senior Data Scientist · Applied Math, ML, R&amp;D &amp; Software / Data Engineering</p>
+    </div>
+
+    <div class="card-bottom">
+      <div class="contact-list">
+        <div><span class="label">E</span><a href="mailto:mihai.florin.alexandrescu@gmail.com">mihai.florin.alexandrescu@gmail.com</a></div>
+        <div><span class="label">T</span><a href="tel:+40735718818">+40 735 718 818</a></div>
+        <div><span class="label">W</span><a href="https://datawranglers.dev" target="_blank" rel="noopener noreferrer">datawranglers.dev</a></div>
+      </div>
+    </div>
+  </article>
+
+  <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF (3.5" × 2")</button>
+</body>
+</html>
